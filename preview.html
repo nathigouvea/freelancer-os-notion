@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelancer OS — Notion Dashboard Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-500: #6366f1;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --green-100: #dcfce7;
+      --green-600: #16a34a;
+      --yellow-100: #fef9c3;
+      --yellow-600: #ca8a04;
+      --red-100: #fee2e2;
+      --red-600: #dc2626;
+      --blue-100: #dbeafe;
+      --blue-600: #2563eb;
+      --purple-100: #f3e8ff;
+      --purple-600: #9333ea;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--indigo-600);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span { font-size: 1.25rem; }
+    .nav-cta {
+      background: var(--indigo-600);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--indigo-700); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--indigo-50) 0%, #fff 60%);
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--indigo-100);
+      color: var(--indigo-700);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--gray-900);
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--indigo-600);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--gray-500);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--indigo-600);
+      color: #fff;
+      padding: 0.875rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+      box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+    }
+    .btn-primary:hover { background: var(--indigo-700); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--gray-700);
+      padding: 0.875rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--gray-200);
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--indigo-300); color: var(--indigo-600); }
+
+    /* SOCIAL PROOF */
+    .social-proof {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .social-proof p {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      margin-bottom: 1rem;
+    }
+    .stars { color: #f59e0b; font-size: 1.1rem; letter-spacing: 2px; }
+    .review-count { color: var(--gray-500); font-weight: 500; }
+
+    /* SECTION WRAPPER */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--indigo-500);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 560px;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* DATABASES GRID */
+    .databases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* NOTION CARD MOCKUP */
+    .notion-card {
+      background: #fff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .notion-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      border-color: var(--indigo-200);
+    }
+    .card-header {
+      padding: 1rem 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .card-icon { font-size: 1.1rem; }
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+    .card-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 100px;
+    }
+
+    /* NOTION TABLE MOCKUP */
+    .notion-table { width: 100%; border-collapse: collapse; }
+    .notion-table th {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      text-align: left;
+      background: var(--gray-50);
+    }
+    .notion-table td {
+      font-size: 0.8rem;
+      color: var(--gray-700);
+      padding: 0.55rem 1rem;
+      border-top: 1px solid var(--gray-100);
+    }
+    .notion-table tr:hover td { background: var(--gray-50); }
+
+    /* STATUS PILLS */
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .pill-green { background: var(--green-100); color: var(--green-600); }
+    .pill-yellow { background: var(--yellow-100); color: var(--yellow-600); }
+    .pill-red { background: var(--red-100); color: var(--red-600); }
+    .pill-blue { background: var(--blue-100); color: var(--blue-600); }
+    .pill-purple { background: var(--purple-100); color: var(--purple-600); }
+    .pill-gray { background: var(--gray-100); color: var(--gray-600); }
+    .pill-indigo { background: var(--indigo-100); color: var(--indigo-700); }
+
+    /* BOARD COLUMN MOCKUP */
+    .board-mockup {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem 1rem;
+      overflow-x: auto;
+    }
+    .board-col {
+      flex: 1;
+      min-width: 90px;
+    }
+    .board-col-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .board-item {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--gray-700);
+    }
+    .board-item-sub {
+      font-size: 0.65rem;
+      color: var(--gray-400);
+      margin-top: 0.2rem;
+    }
+
+    /* CALENDAR MOCKUP */
+    .calendar-mockup {
+      padding: 0.75rem 1rem 1rem;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-top: 0.5rem;
+    }
+    .cal-day-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-align: center;
+      padding: 0.25rem 0;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      font-size: 0.65rem;
+      color: var(--gray-500);
+      padding: 0.2rem;
+      border-radius: 4px;
+      position: relative;
+    }
+    .cal-day.has-event { background: var(--indigo-50); color: var(--indigo-700); font-weight: 600; }
+    .cal-day.today { background: var(--indigo-600); color: #fff; font-weight: 700; border-radius: 50%; }
+    .cal-event-dot {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 3px;
+      background: var(--indigo-500);
+      border-radius: 50%;
+    }
+
+    /* TIME CHART MOCKUP */
+    .chart-mockup {
+      padding: 0.75rem 1rem 1rem;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+      margin-top: 0.5rem;
+    }
+    .chart-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      transition: opacity 0.2s;
+    }
+    .chart-bar:hover { opacity: 0.8; }
+    .chart-labels {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .chart-label {
+      flex: 1;
+      font-size: 0.6rem;
+      color: var(--gray-400);
+      text-align: center;
+    }
+
+    /* DASHBOARD MOCKUP */
+    .dashboard-mockup {
+      padding: 0.75rem 1rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .dash-metric {
+      background: var(--gray-50);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+    }
+    .dash-metric-label {
+      font-size: 0.65rem;
+      color: var(--gray-400);
+      margin-bottom: 0.2rem;
+    }
+    .dash-metric-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+    .dash-metric-value.positive { color: var(--green-600); }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+    }
+    .feature-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 0.5rem;
+    }
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--gray-200);
+    }
+    .testimonial-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .testimonial-name { font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
+    .testimonial-role { font-size: 0.78rem; color: var(--gray-400); }
+
+    /* PRICING */
+    .pricing-card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid var(--indigo-500);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(99,102,241,0.12);
+    }
+    .pricing-tag {
+      display: inline-block;
+      background: var(--indigo-600);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-price span { font-size: 1.5rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+    .pricing-billing {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      margin-bottom: 2rem;
+    }
+    .pricing-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .pricing-list li {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pricing-list li::before { content: "✓"; color: var(--indigo-600); font-weight: 700; }
+    .guarantee {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 680px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1.5rem 0;
+    }
+    .faq-q {
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 0.6rem;
+    }
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    footer .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.875rem; }
+
+    /* UTILS */
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-8 { margin-top: 2rem; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .section { padding: 3.5rem 1.25rem; }
+      .databases-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span>🗂️</span> Freelancer OS
+    </div>
+    <a href="#pricing" class="nav-cta">Get it — $27</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🚀 Notion Template</div>
+    <h1>Run your entire freelance<br />business from <em>one dashboard</em></h1>
+    <p>Six interconnected Notion databases. Client CRM, invoicing, time tracking, project management, and content planning — all linked, all live.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Get Freelancer OS — $27</a>
+      <a href="#preview" class="btn-secondary">See inside ↓</a>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <div class="social-proof">
+    <p>Trusted by 400+ freelancers, designers, and solo consultants</p>
+    <div>
+      <span class="stars">★★★★★</span>
+      <span class="review-count" style="margin-left:0.5rem">4.9 / 5 from 112 reviews</span>
+    </div>
+  </div>
+
+  <!-- DATABASES PREVIEW -->
+  <div id="preview">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-label">Inside the template</div>
+        <h2 class="section-title">Six databases. One workspace.</h2>
+        <p class="section-sub">Every database talks to the others. Change a project status and your dashboard updates. Log time and your invoice auto-calculates. Built-in formulas, built-in relations.</p>
+      </div>
+
+      <div class="databases-grid">
+
+        <!-- 1. Client CRM -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">👤</span>
+            <span class="card-title">Client CRM</span>
+            <span class="pill pill-green card-badge">Active</span>
+          </div>
+          <table class="notion-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Status</th>
+                <th>LTV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Acme Studio</td>
+                <td><span class="pill pill-green">Active</span></td>
+                <td>$8,400</td>
+              </tr>
+              <tr>
+                <td>Bright Health</td>
+                <td><span class="pill pill-blue">Lead</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Nova Commerce</td>
+                <td><span class="pill pill-green">Active</span></td>
+                <td>$12,200</td>
+              </tr>
+              <tr>
+                <td>Opal Creative</td>
+                <td><span class="pill pill-gray">On Hold</span></td>
+                <td>$3,600</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. Project Tracker -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">📋</span>
+            <span class="card-title">Project Tracker</span>
+            <span class="pill pill-blue card-badge">Board</span>
+          </div>
+          <div class="board-mockup">
+            <div class="board-col">
+              <div class="board-col-title">In Progress</div>
+              <div class="board-item">Brand Refresh
+                <div class="board-item-sub">Acme Studio · 4d left</div>
+              </div>
+              <div class="board-item">SEO Audit
+                <div class="board-item-sub">Nova · 2d left</div>
+              </div>
+            </div>
+            <div class="board-col">
+              <div class="board-col-title">In Review</div>
+              <div class="board-item">Landing Page
+                <div class="board-item-sub">Opal · 1d left</div>
+              </div>
+            </div>
+            <div class="board-col">
+              <div class="board-col-title">Done</div>
+              <div class="board-item">Logo Design
+                <div class="board-item-sub">Acme · ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Invoice Log -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">🧾</span>
+            <span class="card-title">Invoice Log</span>
+            <span class="pill pill-yellow card-badge">2 Unpaid</span>
+          </div>
+          <table class="notion-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>INV-2024-041</td>
+                <td>$2,400</td>
+                <td><span class="pill pill-green">Paid</span></td>
+              </tr>
+              <tr>
+                <td>INV-2024-042</td>
+                <td>$3,800</td>
+                <td><span class="pill pill-yellow">Pending</span></td>
+              </tr>
+              <tr>
+                <td>INV-2024-043</td>
+                <td>$1,200</td>
+                <td><span class="pill pill-red">Overdue</span></td>
+              </tr>
+              <tr>
+                <td>INV-2024-044</td>
+                <td>$5,000</td>
+                <td><span class="pill pill-green">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. Time Tracker -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">⏱️</span>
+            <span class="card-title">Time Tracker</span>
+            <span class="pill pill-indigo card-badge">This week</span>
+          </div>
+          <div class="chart-mockup">
+            <div style="font-size:0.7rem;color:var(--gray-400);">Hours logged by category</div>
+            <div class="chart-bars">
+              <div class="chart-bar" style="height:70%;background:var(--indigo-500);"></div>
+              <div class="chart-bar" style="height:45%;background:var(--blue-100);"></div>
+              <div class="chart-bar" style="height:85%;background:var(--indigo-500);"></div>
+              <div class="chart-bar" style="height:30%;background:var(--purple-100);"></div>
+              <div class="chart-bar" style="height:60%;background:var(--indigo-500);"></div>
+              <div class="chart-bar" style="height:20%;background:var(--gray-200);"></div>
+              <div class="chart-bar" style="height:10%;background:var(--gray-200);"></div>
+            </div>
+            <div class="chart-labels">
+              <div class="chart-label">Mon</div>
+              <div class="chart-label">Tue</div>
+              <div class="chart-label">Wed</div>
+              <div class="chart-label">Thu</div>
+              <div class="chart-label">Fri</div>
+              <div class="chart-label">Sat</div>
+              <div class="chart-label">Sun</div>
+            </div>
+          </div>
+          <table class="notion-table" style="margin-top:0.25rem;">
+            <thead><tr><th>Task</th><th>Hrs</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Brand design</td><td>3.5h</td><td>$350</td></tr>
+              <tr><td>Client call</td><td>1.0h</td><td>$100</td></tr>
+              <tr><td>Revisions</td><td>2.0h</td><td>$200</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Content Calendar -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">📅</span>
+            <span class="card-title">Content Calendar</span>
+            <span class="pill pill-purple card-badge">March</span>
+          </div>
+          <div class="calendar-mockup">
+            <div class="cal-grid">
+              <div class="cal-day-label">M</div>
+              <div class="cal-day-label">T</div>
+              <div class="cal-day-label">W</div>
+              <div class="cal-day-label">T</div>
+              <div class="cal-day-label">F</div>
+              <div class="cal-day-label">S</div>
+              <div class="cal-day-label">S</div>
+
+              <div class="cal-day">3</div>
+              <div class="cal-day has-event">4<span class="cal-event-dot"></span></div>
+              <div class="cal-day">5</div>
+              <div class="cal-day has-event">6<span class="cal-event-dot"></span></div>
+              <div class="cal-day">7</div>
+              <div class="cal-day">8</div>
+              <div class="cal-day">9</div>
+              <div class="cal-day">10</div>
+              <div class="cal-day has-event">11<span class="cal-event-dot"></span></div>
+              <div class="cal-day today">12</div>
+              <div class="cal-day">13</div>
+              <div class="cal-day has-event">14<span class="cal-event-dot"></span></div>
+              <div class="cal-day">15</div>
+              <div class="cal-day">16</div>
+              <div class="cal-day">17</div>
+              <div class="cal-day has-event">18<span class="cal-event-dot"></span></div>
+              <div class="cal-day">19</div>
+              <div class="cal-day has-event">20<span class="cal-event-dot"></span></div>
+              <div class="cal-day">21</div>
+            </div>
+          </div>
+          <table class="notion-table" style="margin-top:0.25rem;">
+            <thead><tr><th>Post</th><th>Platform</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>How I raised my rates</td><td>LinkedIn</td><td><span class="pill pill-indigo">Drafting</span></td></tr>
+              <tr><td>Tools I use daily</td><td>Twitter/X</td><td><span class="pill pill-green">Scheduled</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6. Weekly Dashboard -->
+        <div class="notion-card">
+          <div class="card-header">
+            <span class="card-icon">🏠</span>
+            <span class="card-title">Weekly Dashboard</span>
+            <span class="pill pill-green card-badge">Home</span>
+          </div>
+          <div class="dashboard-mockup">
+            <div class="dash-metric">
+              <div class="dash-metric-label">MTD Revenue</div>
+              <div class="dash-metric-value positive">$9,400</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-label">Outstanding</div>
+              <div class="dash-metric-value" style="color:var(--yellow-600);">$5,000</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-label">Active Projects</div>
+              <div class="dash-metric-value">4</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-label">Hours This Week</div>
+              <div class="dash-metric-value">18.5h</div>
+            </div>
+          </div>
+          <div style="padding: 0 1rem 1rem; font-size: 0.78rem; color: var(--gray-400);">
+            <div style="font-weight:600;color:var(--gray-600);margin-bottom:0.4rem;">This week's priorities</div>
+            <div>☐ Send Acme invoice by Thursday</div>
+            <div>☐ Deliver Nova landing page draft</div>
+            <div>☐ Follow up with Bright Health lead</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div style="background: var(--gray-50); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200);">
+    <div class="section">
+      <div class="section-header text-center" style="max-width:600px;margin:0 auto 3rem;">
+        <div class="section-label">Why it works</div>
+        <h2 class="section-title">Built for how freelancers actually work</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <div class="feature-title">Everything is connected</div>
+          <div class="feature-desc">Databases are linked with relations. Log time on a project, it rolls up to the invoice automatically. Change a client status, it reflects everywhere.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Ready in 10 minutes</div>
+          <div class="feature-desc">Duplicate, add your clients, and you're live. No configuration needed. Sensible defaults that match how real freelancers work.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧮</div>
+          <div class="feature-title">Formulas pre-built</div>
+          <div class="feature-desc">Days remaining, overdue detection, lifetime value, invoice totals with tax. All formulas are pre-written and pre-tested.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">Works on all devices</div>
+          <div class="feature-desc">Optimized for Notion on desktop, web, and mobile. Update project status from your phone between client calls.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <div class="feature-title">Fully customizable</div>
+          <div class="feature-desc">Add properties, change status labels, create new views. The template is a starting point — make it yours.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🆓</div>
+          <div class="feature-title">Free tier friendly</div>
+          <div class="feature-desc">Works with Notion Free. No Notion Plus required for the core features. One purchase, yours forever.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials-section">
+    <div class="section">
+      <div class="section-header text-center" style="max-width:600px;margin:0 auto 3rem;">
+        <div class="section-label">Reviews</div>
+        <h2 class="section-title">Freelancers love it</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I've tried five Notion templates before this. This is the only one I actually kept using after the first week. The linked databases make everything click."</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:var(--indigo-500);">SR</div>
+            <div>
+              <div class="testimonial-name">Sarah R.</div>
+              <div class="testimonial-role">Freelance Brand Designer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The overdue invoice filter alone is worth the price. Found $2,400 I'd forgotten to chase. This paid for itself in the first hour."</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:var(--purple-600);">MT</div>
+            <div>
+              <div class="testimonial-name">Marcus T.</div>
+              <div class="testimonial-role">UX Consultant</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Perfect for solo freelancers who don't want to pay for project management software. Notion + this template = everything I need."</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:var(--green-600);">JK</div>
+            <div>
+              <div class="testimonial-name">Jana K.</div>
+              <div class="testimonial-role">Copywriter & Content Strategist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div id="pricing">
+    <div class="section text-center">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">One price. All six databases.</h2>
+      <p class="section-sub" style="margin: 0 auto 3rem;">No subscription. No upsell. Just the template, yours forever.</p>
+      <div class="pricing-card">
+        <div class="pricing-tag">Complete Package</div>
+        <div class="pricing-price"><span>$</span>27</div>
+        <div class="pricing-billing">One-time payment — yours forever</div>
+        <ul class="pricing-list">
+          <li>Client CRM with pipeline board</li>
+          <li>Project Tracker with timeline view</li>
+          <li>Invoice Log with overdue detection</li>
+          <li>Time Tracker with billable hours</li>
+          <li>Content Calendar with posting schedule</li>
+          <li>Weekly Dashboard — your command center</li>
+          <li>All formulas pre-built and tested</li>
+          <li>Setup guide included</li>
+          <li>Free Notion account compatible</li>
+          <li>Future updates included</li>
+        </ul>
+        <a href="#" class="btn-primary" style="display:block;text-align:center;">Get Freelancer OS — $27</a>
+        <p class="guarantee">30-day money-back guarantee. No questions asked.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div style="background:var(--gray-50);border-top:1px solid var(--gray-200);">
+    <div class="section">
+      <div class="section-header text-center" style="max-width:600px;margin:0 auto 3rem;">
+        <h2 class="section-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Do I need a paid Notion plan?</div>
+          <div class="faq-a">No. The template works with Notion Free. A paid plan unlocks extras like full version history and unlimited file uploads, but all core databases and formulas work on the free tier.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I get the template after purchase?</div>
+          <div class="faq-a">After checkout, you'll receive a Notion template link. Click it, hit "Duplicate" in the top right, and it copies to your workspace in about 30 seconds.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I customize the properties and views?</div>
+          <div class="faq-a">Absolutely. The template is a starting point. Add properties, rename status options, create new filtered views. Notion templates are fully editable once duplicated.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is this suitable for agencies or just solo freelancers?</div>
+          <div class="faq-a">It's designed for solo freelancers and independent consultants. For agencies with multiple team members, it's a solid base but may need additional collaboration properties added.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What if I already have some of my data in Notion?</div>
+          <div class="faq-a">You can duplicate the template alongside your existing setup and migrate data gradually — or just start fresh. The setup guide walks through both approaches.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🗂️ Freelancer OS</div>
+    <p>A Notion template by Lumora Studio</p>
+    <p style="margin-top:1rem;font-size:0.8rem;">Questions? support@lumorastudio.co</p>
+  </footer>
+
+</body>
+</html>
